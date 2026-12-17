@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Meet ZDP4.in: integrated digital marketing, creative, branding, and software services for growing businesses." />
+  <title>ZDP4.in</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --navy: #0D1B2A;
+      --navy2: #112236;
+      --gold: #C9A84C;
+      --gold2: #e6c96b;
+      --white: #fff;
+      --grey: #a8b8cc;
+      --border: rgba(201,168,76,.22);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--navy); color: var(--white); font: 16px/1.65 Inter, sans-serif; }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header { border-bottom: 1px solid var(--border); background: rgba(13,27,42,.96); }
+    .topbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand img { display: block; width: 148px; height: auto; }
+    .topbar a:not(.brand) { color: var(--gold2); text-decoration: none; font: 600 14px "Space Grotesk", sans-serif; }
+    main { padding: clamp(56px, 10vw, 112px) 0 64px; }
+    .eyebrow { color: var(--gold2); font: 700 12px "Space Grotesk", sans-serif; letter-spacing: 3px; text-transform: uppercase; }
+    h1, h2 { font-family: "Playfair Display", Georgia, serif; }
+    h1 { max-width: 860px; margin: 20px 0; font-size: clamp(44px, 8vw, 82px); line-height: 1.04; }
+    h1 span { color: var(--gold); }
+    .intro { max-width: 760px; color: var(--grey); font-size: clamp(17px, 2vw, 21px); }
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 54px 0; }
+    .pillar { padding: 26px; border: 1px solid var(--border); border-radius: 12px; background: var(--navy2); }
+    .pillar b { display: block; margin-bottom: 8px; color: var(--gold2); font: 700 18px "Space Grotesk", sans-serif; }
+    .pillar p { margin: 0; color: var(--grey); font-size: 14px; }
+    .statement { display: grid; grid-template-columns: .7fr 1.3fr; align-items: center; gap: 32px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 34px 0; }
+    .stat { color: var(--gold); font: 900 clamp(42px, 8vw, 72px) "Space Grotesk", sans-serif; }
+    .statement p { margin: 0; color: var(--grey); font-size: 18px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; padding: 13px 20px; border: 1px solid var(--gold); border-radius: 6px; color: var(--navy); background: var(--gold); font: 700 14px "Space Grotesk", sans-serif; text-decoration: none; }
+    .button.secondary { color: var(--gold2); background: transparent; }
+    footer { padding: 24px 0; border-top: 1px solid var(--border); color: var(--grey); font-size: 13px; }
+    .foot { display: flex; justify-content: space-between; gap: 16px; }
+    footer a { color: var(--gold2); text-decoration: none; }
+    @media (max-width: 700px) {
+      .pillars { grid-template-columns: 1fr; }
+      .statement { grid-template-columns: 1fr; gap: 8px; }
+      .foot { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="index.html" aria-label="ZDP4.in home"><img src="logo-dark.png" alt="Zirgham Digi Pra4 Pvt Ltd" /></a>
+      <a href="pitch-deck-offerings.html">Next: Services &amp; Plans →</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="eyebrow">Zirgham Digi Pra4 Pvt Ltd · 01 / 02</div>
+    <h1>Digital dreams,<br /><span>delivered.</span></h1>
+    <p class="intro">ZDP4.in brings creative, strategy, marketing, and technology together—helping businesses build a stronger digital presence with services under one roof.</p>
+
+    <section class="pillars" aria-label="What we do">
+      <article class="pillar">
+        <b>Build your brand</b>
+        <p>Brand identity, digital design, content, and video production that bring your business story to life.</p>
+      </article>
+      <article class="pillar">
+        <b>Grow your reach</b>
+        <p>Social media management, digital marketing, SEO, and advertising design and management.</p>
+      </article>
+      <article class="pillar">
+        <b>Make it work</b>
+        <p>Website and software development, UI/UX design, and business strategy for your next step.</p>
+      </article>
+    </section>
+
+    <section class="statement" aria-label="Our approach">
+      <div class="stat">8+</div>
+      <p>Core service areas, from the first brand impression through marketing and digital product development. Choose the support that fits your business.</p>
+    </section>
+
+    <div class="actions">
+      <a class="button" href="pitch-deck-offerings.html">Explore services &amp; plans →</a>
+      <a class="button secondary" href="index.html#contact">Talk to our team</a>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <span>Zirgham Digi Pra4 Pvt Ltd · ZDP4.in</span>
+      <a href="index.html">Visit the website</a>
+    </div>
+  </footer>
+</body>
+</html>
