@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Zirgham Digi Pra4 Pvt Ltd — Digital Dreams Delivered</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230D1B2A'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='38' font-family='Arial' font-weight='700' fill='%23C9A84C'%3EZ%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -1198,8 +1199,7 @@
         <div class="contact-detail">
           <div class="contact-detail-icon">📞</div>
           <div>
-            <a href="tel:+916363347968">+91 63633 47968</a><br />
-            <a href="tel:+918722347968">+91 87223 47968</a>
+            <a href="tel:+919483836775">+91 94838 36775</a>
           </div>
         </div>
         <div class="contact-detail">
@@ -1210,7 +1210,7 @@
         <div class="socials">
           <a href="https://www.instagram.com/zdp4.in/" target="_blank" rel="noopener" class="social-btn">📸 Instagram</a>
           <a href="https://x.com/ZDP4in" target="_blank" rel="noopener" class="social-btn">𝕏 Twitter</a>
-          <a href="https://wa.me/918722347968" target="_blank" rel="noopener" class="social-btn">💬 WhatsApp</a>
+          <a href="https://wa.me/919483836775" target="_blank" rel="noopener" class="social-btn">💬 WhatsApp</a>
         </div>
       </div>
 
@@ -1290,7 +1290,7 @@
   <div class="container footer-inner">
     <div>
       <div class="footer-brand">Zirgham Digi Pra4 Pvt Ltd</div>
-      <div class="footer-copy" style="margin-top:4px;">© 2025 Zirgham Digi Pra4 Pvt Ltd. All rights reserved.</div>
+      <div class="footer-copy" style="margin-top:4px;">© 2026 Zirgham Digi Pra4 Pvt Ltd. All rights reserved.</div>
     </div>
     <ul class="footer-links">
       <li><a href="#services">Services</a></li>
@@ -1304,7 +1304,7 @@
 
 <!-- STICKY WHATSAPP -->
 <div class="sticky-cta">
-  <a href="https://wa.me/918722347968" target="_blank" rel="noopener">
+  <a href="https://wa.me/919483836775" target="_blank" rel="noopener">
     💬 Chat on WhatsApp
   </a>
 </div>
@@ -1332,6 +1332,14 @@
     if (!fname) { alert('Please enter your full name.'); return; }
     if (!bname) { alert('Please enter your business name.'); return; }
     if (!phone) { alert('Please enter your phone number.'); return; }
+    if (!/^[0-9+\s()-]{7,20}$/.test(phone)) {
+      alert('Please enter a valid phone number.');
+      return;
+    }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      alert('Please enter a valid email address.');
+      return;
+    }
     if (!service) { alert('Please select a service.'); return; }
     if (!budget) { alert('Please select a budget range.'); return; }
 
@@ -1348,7 +1356,7 @@
       `━━━━━━━━━━━━━━━━━━━━━━`;
 
     const encoded = encodeURIComponent(text);
-    window.open('https://wa.me/918722347968?text=' + encoded, '_blank');
+    window.open('https://wa.me/919483836775?text=' + encoded, '_blank');
   });
 </script>
 </body>
