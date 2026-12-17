@@ -1,101 +1,593 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Meet ZDP4.in: integrated digital marketing, creative, branding, and software services for growing businesses." />
-  <title>ZDP4.in</title>
-  <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      color-scheme: dark;
-      --navy: #0D1B2A;
-      --navy2: #112236;
-      --gold: #C9A84C;
-      --gold2: #e6c96b;
-      --white: #fff;
-      --grey: #a8b8cc;
-      --border: rgba(201,168,76,.22);
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--navy); color: var(--white); font: 16px/1.65 Inter, sans-serif; }
-    a { color: inherit; }
-    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
-    header { border-bottom: 1px solid var(--border); background: rgba(13,27,42,.96); }
-    .topbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand img { display: block; width: 148px; height: auto; }
-    .topbar a:not(.brand) { color: var(--gold2); text-decoration: none; font: 600 14px "Space Grotesk", sans-serif; }
-    main { padding: clamp(56px, 10vw, 112px) 0 64px; }
-    .eyebrow { color: var(--gold2); font: 700 12px "Space Grotesk", sans-serif; letter-spacing: 3px; text-transform: uppercase; }
-    h1, h2 { font-family: "Playfair Display", Georgia, serif; }
-    h1 { max-width: 860px; margin: 20px 0; font-size: clamp(44px, 8vw, 82px); line-height: 1.04; }
-    h1 span { color: var(--gold); }
-    .intro { max-width: 760px; color: var(--grey); font-size: clamp(17px, 2vw, 21px); }
-    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 54px 0; }
-    .pillar { padding: 26px; border: 1px solid var(--border); border-radius: 12px; background: var(--navy2); }
-    .pillar b { display: block; margin-bottom: 8px; color: var(--gold2); font: 700 18px "Space Grotesk", sans-serif; }
-    .pillar p { margin: 0; color: var(--grey); font-size: 14px; }
-    .statement { display: grid; grid-template-columns: .7fr 1.3fr; align-items: center; gap: 32px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 34px 0; }
-    .stat { color: var(--gold); font: 900 clamp(42px, 8vw, 72px) "Space Grotesk", sans-serif; }
-    .statement p { margin: 0; color: var(--grey); font-size: 18px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
-    .button { display: inline-flex; align-items: center; justify-content: center; padding: 13px 20px; border: 1px solid var(--gold); border-radius: 6px; color: var(--navy); background: var(--gold); font: 700 14px "Space Grotesk", sans-serif; text-decoration: none; }
-    .button.secondary { color: var(--gold2); background: transparent; }
-    footer { padding: 24px 0; border-top: 1px solid var(--border); color: var(--grey); font-size: 13px; }
-    .foot { display: flex; justify-content: space-between; gap: 16px; }
-    footer a { color: var(--gold2); text-decoration: none; }
-    @media (max-width: 700px) {
-      .pillars { grid-template-columns: 1fr; }
-      .statement { grid-template-columns: 1fr; gap: 8px; }
-      .foot { flex-direction: column; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="slides-format" content="viewport">
+    <title>ZDP4.in</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <meta name="description" content="Discover ZDP4.in's digital services, approach, and ways to work together." />
+    <style>
+      :root {
+        --color-bg: #0f172a;
+        --color-bg-deep: #020617;
+        --color-surface: #1e293b;
+        --color-text: #f1f5f9;
+        --color-text-secondary: #cbd5e1;
+        --color-text-muted: #94a3b8;
+        --color-accent-1: #4f8cff;
+        --color-accent-2: #7c3aed;
+        --color-accent-3: #22c55e;
+        --color-glass-bg: rgba(255,255,255,0.06);
+        --color-glass-border: rgba(255,255,255,0.08);
+        --color-vignette: rgba(0,0,0,0.4);
+        --font-display: 'Instrument Serif', Georgia, serif;
+        --font-body: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --glow-color-rgb: 79,140,255;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { background: var(--color-bg); margin: 0; }
+      body { font-family: var(--font-body); color: var(--color-text); overflow: hidden; height: 100vh; width: 100vw; }
+      .text-center { text-align: center; }
+      .font-display { font-family: var(--font-display); }
+      .font-black { font-weight: 900; }
+      .font-bold { font-weight: 700; }
+      .font-semibold { font-weight: 600; }
+      .text-transparent { color: transparent; }
+      .text-bg { color: var(--color-bg); }
+      .text-text { color: var(--color-text); }
+      .text-text-secondary { color: var(--color-text-secondary); }
+      .text-text-muted { color: var(--color-text-muted); }
+      .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .text-sm { font-size: .875rem; line-height: 1.25rem; }
+      .text-xs { font-size: .75rem; line-height: 1rem; }
+      .text-\[clamp\(2\.7rem\,5vw\,4\.5rem\)\] { font-size: clamp(2.7rem,5vw,4.5rem); }
+      .text-\[clamp\(0\.95rem\,1\.4vw\,1\.25rem\)\] { font-size: clamp(.95rem,1.4vw,1.25rem); }
+      .text-\[clamp\(2\.1rem\,4vw\,3rem\)\] { font-size: clamp(2.1rem,4vw,3rem); }
+      .text-\[clamp\(2rem\,3\.6vw\,2\.8rem\)\] { font-size: clamp(2rem,3.6vw,2.8rem); }
+      .text-\[clamp\(2\.4rem\,4\.5vw\,3\.4rem\)\] { font-size: clamp(2.4rem,4.5vw,3.4rem); }
+      .text-\[rgba\(226\,232\,240\,0\.9\)\] { color: rgba(226,232,240,.9); }
+      .tracking-tight { letter-spacing: -.025em; }
+      .tracking-\[0\.25em\] { letter-spacing: .25em; }
+      .uppercase { text-transform: uppercase; }
+      .bg-bg { background-color: var(--color-bg); }
+      .bg-accent-1 { background-color: var(--color-accent-1); }
+      .bg-glass-bg { background-color: var(--color-glass-bg); }
+      .bg-\[rgba\(15\,23\,42\,0\.8\)\] { background-color: rgba(15,23,42,.8); }
+      .bg-linear-to-br { background-image: linear-gradient(to bottom right,var(--gradient-from,var(--color-accent-1)),var(--gradient-via,var(--color-accent-2)),var(--gradient-to,var(--color-accent-1))); }
+      .from-accent-1 { --gradient-from: var(--color-accent-1); }
+      .via-accent-2 { --gradient-via: var(--color-accent-2); }
+      .to-accent-1 { --gradient-to: var(--color-accent-1); }
+      .bg-clip-text { -webkit-background-clip: text; background-clip: text; }
+      .border { border: 1px solid; }
+      .border-glass-border { border-color: var(--color-glass-border); }
+      .border-\[rgba\(148\,163\,184\,0\.6\)\] { border-color: rgba(148,163,184,.6); }
+      .rounded-full { border-radius: 9999px; }
+      .rounded-xl { border-radius: .75rem; }
+      .backdrop-blur-xl { backdrop-filter: blur(24px); }
+      .grid { display: grid; }
+      .grid-cols-2 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .grid-cols-3 { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      .grid-cols-5 { grid-template-columns: repeat(5,minmax(0,1fr)); }
+      .flex { display: flex; }
+      .flex-wrap { flex-wrap: wrap; }
+      .inline-flex { display: inline-flex; }
+      .items-center { align-items: center; }
+      .justify-center { justify-content: center; }
+      .gap-4 { gap: 1rem; }
+      .gap-6 { gap: 1.5rem; }
+      .mx-auto { margin-left: auto; margin-right: auto; }
+      .mt-2 { margin-top: .5rem; }
+      .mt-4 { margin-top: 1rem; }
+      .mb-1 { margin-bottom: .25rem; }
+      .mb-2 { margin-bottom: .5rem; }
+      .mb-4 { margin-bottom: 1rem; }
+      .mb-5 { margin-bottom: 1.25rem; }
+      .mb-6 { margin-bottom: 1.5rem; }
+      .ml-4 { margin-left: 1rem; }
+      .p-4 { padding: 1rem; }
+      .p-5 { padding: 1.25rem; }
+      .p-6 { padding: 1.5rem; }
+      .px-4 { padding-left: 1rem; padding-right: 1rem; }
+      .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .py-2 { padding-top: .5rem; padding-bottom: .5rem; }
+      .py-3 { padding-top: .75rem; padding-bottom: .75rem; }
+      .w-8 { width: 2rem; }
+      .h-8 { height: 2rem; }
+      .max-w-3xl { max-width: 48rem; }
+      .list-disc { list-style-type: disc; }
+      .deck { width: 100vw; height: 100vh; position: relative; }
+      .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--color-bg); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; opacity: 0; transform: scale(0.95); transition: opacity 0.7s ease, transform 0.7s ease; pointer-events: none; overflow-x: hidden; overflow-y: auto; }
+      .slide.active { opacity: 1; transform: scale(1); pointer-events: all; }
+      .slide > .content { position: relative; z-index: 2; width: 100%; max-width: 1100px; padding: clamp(1.8rem, 4vw, 4rem); margin-block: auto; }
+      .nav-controls { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; z-index: 100; background: rgba(15,23,42,0.8); backdrop-filter: blur(12px); padding: 10px 24px; border-radius: 40px; border: 1px solid rgba(148,163,184,0.4); }
+      .nav-btn { width: 40px; height: 40px; border: none; background: rgba(15,23,42,0.9); color: #f97316; border-radius: 50%; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.3s; }
+      .nav-btn:hover { background: rgba(30,64,175,0.9); }
+      .slide-dots { display: flex; gap: 8px; }
+      .slide-dots .dot { appearance: none; border: 0; padding: 0; width: 10px; height: 10px; border-radius: 50%; background: rgba(148,163,184,0.5); cursor: pointer; transition: background 0.3s, transform 0.3s; }
+      .slide-dots .dot.active { background: #4f8cff; transform: scale(1.3); }
+      .slide-counter { font-size: 0.8rem; color: #e5e7eb; min-width: 40px; text-align: center; }
+      .reveal { opacity: 0; transform: translateY(20px); }
+
+      @keyframes float-slow {
+        0% { transform: translate(0,0) scale(1); }
+        25% { transform: translate(60px,-50px) scale(1.08); }
+        50% { transform: translate(-40px,40px) scale(0.92); }
+        75% { transform: translate(40px,10px) scale(1.05); }
+        100% { transform: translate(0,0) scale(1); }
+      }
+      @keyframes float-drift {
+        0% { transform: translate(0,0) scale(1) rotate(0deg); }
+        33% { transform: translate(-40px,-50px) scale(1.12) rotate(2deg); }
+        66% { transform: translate(30px,30px) scale(0.9) rotate(-2deg); }
+        100% { transform: translate(0,0) scale(1) rotate(0deg); }
+      }
+      .gradient-mesh { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+      .blob { position: absolute; border-radius: 50%; filter: blur(80px); animation: float-slow 16s ease-in-out infinite; }
+      .blob:nth-child(2) { animation: float-drift 22s ease-in-out infinite; }
+      .blob:nth-child(3) { animation: float-slow 26s ease-in-out infinite reverse; }
+
+      .slide::before {
+        content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        background-repeat: repeat; background-size: 256px 256px; opacity: 0.03; mix-blend-mode: overlay;
+      }
+      .slide::after {
+        content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        background: radial-gradient(ellipse at center, transparent 50%, var(--color-vignette) 100%);
+      }
+
+      .mouse-spotlight { pointer-events:none; }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+      }
+      @media (max-width: 700px) {
+        .slide > .content { padding: 1.25rem 1rem 6rem; }
+        .grid-cols-2, .grid-cols-3, .grid-cols-5 { grid-template-columns: 1fr !important; }
+        .nav-controls { bottom: 12px; gap: 8px; padding: 7px 12px; }
+        .nav-btn { width: 36px; height: 36px; }
+        .slide-dots { gap: 6px; }
+        .slide-dots .dot { width: 8px; height: 8px; }
+      }
+      @media (max-height: 620px) {
+        .slide > .content { padding-top: 1.25rem; padding-bottom: 6rem; }
+      }
+    </style>
 </head>
 <body>
-  <header>
-    <div class="wrap topbar">
-      <a class="brand" href="index.html" aria-label="ZDP4.in home"><img src="logo-dark.png" alt="Zirgham Digi Pra4 Pvt Ltd" /></a>
-      <a href="pitch-deck-offerings.html">Next: Services &amp; Plans →</a>
-    </div>
-  </header>
-  <main class="wrap">
-    <div class="eyebrow">Zirgham Digi Pra4 Pvt Ltd · 01 / 02</div>
-    <h1>Digital dreams,<br /><span>delivered.</span></h1>
-    <p class="intro">ZDP4.in brings creative, strategy, marketing, and technology together—helping businesses build a stronger digital presence with services under one roof.</p>
 
-    <section class="pillars" aria-label="What we do">
-      <article class="pillar">
-        <b>Build your brand</b>
-        <p>Brand identity, digital design, content, and video production that bring your business story to life.</p>
-      </article>
-      <article class="pillar">
-        <b>Grow your reach</b>
-        <p>Social media management, digital marketing, SEO, and advertising design and management.</p>
-      </article>
-      <article class="pillar">
-        <b>Make it work</b>
-        <p>Website and software development, UI/UX design, and business strategy for your next step.</p>
-      </article>
-    </section>
+<div class="mouse-spotlight" style="position:fixed;inset:0;z-index:99;"></div>
 
-    <section class="statement" aria-label="Our approach">
-      <div class="stat">8+</div>
-      <p>Core service areas, from the first brand impression through marketing and digital product development. Choose the support that fits your business.</p>
-    </section>
+<div class="deck">
+  <!-- Slide 1: Title / Overview -->
+  <div class="slide slide-1 active" data-slide="1">
+    <div class="gradient-mesh">
+      <div class="blob" style="width:500px;height:500px;top:-120px;right:-120px;background:#4f8cff;opacity:0.18;"></div>
+      <div class="blob" style="width:360px;height:360px;bottom:-120px;left:-80px;background:#7c3aed;opacity:0.15;"></div>
+      <div class="blob" style="width:260px;height:260px;top:40%;left:10%;background:#22c55e;opacity:0.12;"></div>
+    </div>
+    <div class="content text-center">
+      <div class="reveal mb-4">
+        <span class="inline-flex px-4 py-2 rounded-full text-xs tracking-[0.25em] uppercase bg-[rgba(15,23,42,0.8)] border border-[rgba(148,163,184,0.6)] text-[rgba(226,232,240,0.9)]">
+          Zirgham Digi Pra4 Pvt Ltd
+        </span>
+      </div>
+      <h1 class="reveal font-display text-[clamp(2.7rem,5vw,4.5rem)] font-black bg-linear-to-br from-accent-1 via-accent-2 to-accent-1 bg-clip-text text-transparent tracking-tight mb-4">
+        Building practical digital growth systems for your business
+      </h1>
+      <p class="reveal text-[clamp(0.95rem,1.4vw,1.25rem)] text-text-muted max-w-3xl mx-auto">
+        We combine web development, branding, content, video and digital marketing into one integrated service —
+        so your business looks professional online, communicates clearly, and grows with confidence.
+      </p>
+    </div>
+  </div>
 
-    <div class="actions">
-      <a class="button" href="pitch-deck-offerings.html">Explore services &amp; plans →</a>
-      <a class="button secondary" href="index.html#contact">Talk to our team</a>
+  <!-- Slide 2: Client Reality / Problem -->
+  <div class="slide slide-2" data-slide="2">
+    <div class="gradient-mesh">
+      <div class="blob" style="width:380px;height:380px;top:-90px;right:-90px;background:#4f8cff;opacity:0.12;"></div>
+      <div class="blob" style="width:280px;height:280px;bottom:-80px;left:-60px;background:#7c3aed;opacity:0.10;"></div>
     </div>
-  </main>
-  <footer>
-    <div class="wrap foot">
-      <span>Zirgham Digi Pra4 Pvt Ltd · ZDP4.in</span>
-      <a href="index.html">Visit the website</a>
+    <div class="content">
+      <h2 class="reveal font-display text-[clamp(2.1rem,4vw,3rem)] font-bold mb-4">
+        The digital reality most businesses face
+      </h2>
+      <p class="reveal text-text-secondary max-w-3xl mb-6">
+        Many businesses already have a website or social media presence, but not a system that truly supports
+        trust, visibility and conversions. The result is effort without clear outcomes.
+      </p>
+      <div class="grid grid-cols-2 gap-6 mt-4">
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-6">
+          <h3 class="font-semibold text-text mb-2">Fragmented digital assets</h3>
+          <p class="text-text-muted text-sm">
+            Separate vendors for website, graphics, content and marketing create inconsistency and slow progress.
+          </p>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-6">
+          <h3 class="font-semibold text-text mb-2">Unclear business outcomes</h3>
+          <p class="text-text-muted text-sm">
+            Digital work is done, but it is difficult to connect it to leads, trust, reach or customer experience.
+          </p>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-6">
+          <h3 class="font-semibold text-text mb-2">Limited execution capacity</h3>
+          <p class="text-text-muted text-sm">
+            Owners and teams are busy; they need a reliable partner who can own execution end-to-end.
+          </p>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-6">
+          <h3 class="font-semibold text-text mb-2">Slow iteration</h3>
+          <p class="text-text-muted text-sm">
+            Changes to websites, campaigns or content often take weeks, delaying the ability to respond to the market.
+          </p>
+        </div>
+      </div>
     </div>
-  </footer>
+  </div>
+
+  <!-- Slide 3: Our Solution Overview -->
+  <div class="slide slide-3" data-slide="3">
+    <div class="gradient-mesh">
+      <div class="blob" style="width:380px;height:380px;top:-100px;right:-80px;background:#22c55e;opacity:0.12;"></div>
+      <div class="blob" style="width:260px;height:260px;bottom:-80px;left:-60px;background:#4f8cff;opacity:0.10;"></div>
+    </div>
+    <div class="content">
+      <h2 class="reveal font-display text-[clamp(2.1rem,4vw,3rem)] font-bold mb-4">
+        Our integrated approach
+      </h2>
+      <p class="reveal text-text-secondary max-w-3xl mb-6">
+        Zirgham Digi Pra4 acts as your digital partner — bringing together design, development, content,
+        video and marketing under one roof, aligned to your business goals.
+      </p>
+      <div class="grid grid-cols-3 gap-6 mt-2">
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-5">
+          <div class="text-2xl mb-2">🌐</div>
+          <h3 class="font-semibold mb-1">Web presence</h3>
+          <p class="text-text-muted text-sm">Business websites, landing pages and e‑commerce built for speed, clarity and conversion.</p>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-5">
+          <div class="text-2xl mb-2">🎨</div>
+          <h3 class="font-semibold mb-1">Brand & creative</h3>
+          <p class="text-text-muted text-sm">Visual identity, graphics and content that present your business with confidence.</p>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-5">
+          <div class="text-2xl mb-2">📈</div>
+          <h3 class="font-semibold mb-1">Growth & marketing</h3>
+          <p class="text-text-muted text-sm">SEO, campaigns and communication that focus on reach, leads and measurable progress.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 4: Services Deep Dive -->
+  <div class="slide slide-4" data-slide="4">
+    <div class="gradient-mesh">
+      <div class="blob" style="width:360px;height:360px;top:-90px;right:-60px;background:#7c3aed;opacity:0.12;"></div>
+      <div class="blob" style="width:260px;height:260px;bottom:-80px;left:-80px;background:#22c55e;opacity:0.10;"></div>
+    </div>
+    <div class="content">
+      <h2 class="reveal font-display text-[clamp(2rem,3.6vw,2.8rem)] font-bold mb-4">What we can do for you</h2>
+      <div class="grid grid-cols-2 gap-6 mt-2">
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-6">
+          <h3 class="font-semibold mb-2">Website design & development</h3>
+          <p class="text-text-muted text-sm mb-2">
+            Corporate sites, landing pages, portfolios and simple web apps tailored to your business story.
+          </p>
+          <ul class="text-text-muted text-sm list-disc ml-4">
+            <li>Responsive, mobile‑first layouts</li>
+            <li>Clean information architecture</li>
+            <li>Performance and SEO‑ready structure</li>
+          </ul>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-6">
+          <h3 class="font-semibold mb-2">Branding & design assets</h3>
+          <p class="text-text-muted text-sm mb-2">
+            Visual identity, logo support, social media creatives and pitch material that stay consistent everywhere.
+          </p>
+          <ul class="text-text-muted text-sm list-disc ml-4">
+            <li>Brand‑aligned color and typography systems</li>
+            <li>Social post templates and highlight creatives</li>
+            <li>Investor and client pitch decks</li>
+          </ul>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-6">
+          <h3 class="font-semibold mb-2">Content & video production</h3>
+          <p class="text-text-muted text-sm mb-2">
+            Educational, promotional and explainer content for web, social and YouTube.
+          </p>
+          <ul class="text-text-muted text-sm list-disc ml-4">
+            <li>Script, storyboard and editing support</li>
+            <li>Short‑form reels and promos</li>
+            <li>Channel branding and thumbnails</li>
+          </ul>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-6">
+          <h3 class="font-semibold mb-2">Digital marketing & support</h3>
+          <p class="text-text-muted text-sm mb-2">
+            Practical support for campaigns, search visibility and communication workflows.
+          </p>
+          <ul class="text-text-muted text-sm list-disc ml-4">
+            <li>SEO‑aligned structure and content guidance</li>
+            <li>Simple automations and lead capture flows</li>
+            <li>Performance‑oriented content calendars</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 5: Who we work well with -->
+  <div class="slide slide-5" data-slide="5">
+    <div class="gradient-mesh">
+      <div class="blob" style="width:360px;height:360px;top:-90px;right:-60px;background:#4f8cff;opacity:0.12;"></div>
+      <div class="blob" style="width:260px;height:260px;bottom:-80px;left:-80px;background:#7c3aed;opacity:0.10;"></div>
+    </div>
+    <div class="content">
+      <h2 class="reveal font-display text-[clamp(2rem,3.6vw,2.8rem)] font-bold mb-4">Who we are a good fit for</h2>
+      <p class="reveal text-text-secondary max-w-3xl mb-6">
+        We are built for founders and teams who want serious digital work without the overhead of a large agency.
+      </p>
+      <div class="grid grid-cols-3 gap-6">
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-5">
+          <h3 class="font-semibold mb-1">Startups & new brands</h3>
+          <p class="text-text-muted text-sm">Need to launch fast with a clean website, basic branding and clear communication.</p>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-5">
+          <h3 class="font-semibold mb-1">Local & service businesses</h3>
+          <p class="text-text-muted text-sm">Require a trustworthy online presence and simple ways for customers to reach them.</p>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-5">
+          <h3 class="font-semibold mb-1">Education & content creators</h3>
+          <p class="text-text-muted text-sm">Need structured content, branding and video to present knowledge professionally.</p>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-5">
+          <h3 class="font-semibold mb-1">Transport & logistics</h3>
+          <p class="text-text-muted text-sm">Benefit from clear service pages, booking flows and digital documentation.</p>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-5">
+          <h3 class="font-semibold mb-1">E‑commerce & product ventures</h3>
+          <p class="text-text-muted text-sm">Need product pages, catalog structure and content that explain and sell.</p>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-5">
+          <h3 class="font-semibold mb-1">Growing companies</h3>
+          <p class="text-text-muted text-sm">Already active online but want more clarity, consistency and support.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 6: How we work / process -->
+  <div class="slide slide-6" data-slide="6">
+    <div class="gradient-mesh">
+      <div class="blob" style="width:360px;height:360px;top:-90px;right:-60px;background:#22c55e;opacity:0.12;"></div>
+      <div class="blob" style="width:260px;height:260px;bottom:-80px;left:-80px;background:#4f8cff;opacity:0.10;"></div>
+    </div>
+    <div class="content">
+      <h2 class="reveal font-display text-[clamp(2rem,3.6vw,2.8rem)] font-bold mb-4">Our way of working</h2>
+      <p class="reveal text-text-secondary max-w-3xl mb-6">
+        We follow a simple, business‑oriented process designed to keep decisions clear and execution moving.
+      </p>
+      <div class="grid grid-cols-5 gap-4 text-sm">
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-4">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-accent-1 text-bg text-xs font-bold mb-2">1</span>
+          <h3 class="font-semibold mb-1">Discover</h3>
+          <p class="text-text-muted">Understand your business, goals, audience and current digital assets.</p>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-4">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-accent-1 text-bg text-xs font-bold mb-2">2</span>
+          <h3 class="font-semibold mb-1">Audit</h3>
+          <p class="text-text-muted">Review your website, brand, content and gaps in communication.</p>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-4">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-accent-1 text-bg text-xs font-bold mb-2">3</span>
+          <h3 class="font-semibold mb-1">Plan</h3>
+          <p class="text-text-muted">Recommend the right mix of web, brand, content and marketing work.</p>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-4">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-accent-1 text-bg text-xs font-bold mb-2">4</span>
+          <h3 class="font-semibold mb-1">Execute</h3>
+          <p class="text-text-muted">Design, develop, create and launch the agreed deliverables.</p>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-4">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-accent-1 text-bg text-xs font-bold mb-2">5</span>
+          <h3 class="font-semibold mb-1">Improve</h3>
+          <p class="text-text-muted">Collect feedback, measure results and refine what works best.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 7: Why us / differentiators -->
+  <div class="slide slide-7" data-slide="7">
+    <div class="gradient-mesh">
+      <div class="blob" style="width:360px;height:360px;top:-90px;right:-60px;background:#7c3aed;opacity:0.12;"></div>
+      <div class="blob" style="width:260px;height:260px;bottom:-80px;left:-80px;background:#22c55e;opacity:0.10;"></div>
+    </div>
+    <div class="content">
+      <h2 class="reveal font-display text-[clamp(2rem,3.6vw,2.8rem)] font-bold mb-4">Why work with Zirgham Digi Pra4</h2>
+      <div class="grid grid-cols-2 gap-6 mt-2">
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-6">
+          <h3 class="font-semibold mb-2">Business‑first thinking</h3>
+          <p class="text-text-muted text-sm">
+            We do not just deliver designs or pages. We focus on what they should achieve for your business:
+            trust, clarity, leads and better communication.
+          </p>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-6">
+          <h3 class="font-semibold mb-2">Integrated capabilities</h3>
+          <p class="text-text-muted text-sm">
+            Web, brand, content, video and marketing are handled together, so your digital presence feels coherent and easier to manage.
+          </p>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-6">
+          <h3 class="font-semibold mb-2">Hands‑on founder involvement</h3>
+          <p class="text-text-muted text-sm">
+            You work directly with a founder who understands technology, content and business — not just an account manager.
+          </p>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-6">
+          <h3 class="font-semibold mb-2">Sized for speed</h3>
+          <p class="text-text-muted text-sm">
+            Our structure is intentionally lean. It lets us respond quickly, experiment and adapt to what you actually need.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 8: Engagement model -->
+  <div class="slide slide-8" data-slide="8">
+    <div class="gradient-mesh">
+      <div class="blob" style="width:360px;height:360px;top:-90px;right:-60px;background:#4f8cff;opacity:0.12;"></div>
+      <div class="blob" style="width:260px;height:260px;bottom:-80px;left:-80px;background:#7c3aed;opacity:0.10;"></div>
+    </div>
+    <div class="content">
+      <h2 class="reveal font-display text-[clamp(2rem,3.6vw,2.8rem)] font-bold mb-4">How we can start working together</h2>
+      <p class="reveal text-text-secondary max-w-3xl mb-6">
+        We keep engagement models simple so you can choose what fits your current stage best.
+      </p>
+      <div class="grid grid-cols-3 gap-6">
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-6">
+          <h3 class="font-semibold mb-2">Project‑based</h3>
+          <p class="text-text-muted text-sm">
+            One clear scope — e.g., new website, brand refresh or content pack — with defined timeline and deliverables.</p>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-6">
+          <h3 class="font-semibold mb-2">Ongoing support</h3>
+          <p class="text-text-muted text-sm">
+            Monthly retainers for continuous updates, content, minor features and marketing support.</p>
+        </div>
+        <div class="reveal bg-glass-bg backdrop-blur-xl border border-glass-border rounded-xl p-6">
+          <h3 class="font-semibold mb-2">Hybrid model</h3>
+          <p class="text-text-muted text-sm">
+            Start with a project to establish foundations, then move into a lighter ongoing support arrangement.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 9: Next steps / CTA -->
+  <div class="slide slide-9" data-slide="9">
+    <div class="gradient-mesh">
+      <div class="blob" style="width:500px;height:500px;top:-120px;right:-120px;background:#4f8cff;opacity:0.18;"></div>
+      <div class="blob" style="width:360px;height:360px;bottom:-120px;left:-80px;background:#7c3aed;opacity:0.15;"></div>
+      <div class="blob" style="width:260px;height:260px;top:40%;left:10%;background:#22c55e;opacity:0.12;"></div>
+    </div>
+    <div class="content text-center">
+      <h2 class="reveal font-display text-[clamp(2.4rem,4.5vw,3.4rem)] font-bold mb-4">Let's talk about your digital presence</h2>
+      <p class="reveal text-text-secondary max-w-3xl mx-auto mb-6">
+        If you want to strengthen your website, brand, communication or online growth,
+        we would be happy to share specific ideas tailored to your business.
+      </p>
+      <p class="reveal text-text-muted mb-5">
+        Suggested next step: a short discovery call to understand your goals and map the most useful starting project.
+      </p>
+      <div class="reveal flex flex-wrap justify-center gap-4 mt-2">
+        <a href="mailto:zdp4.in@gmail.com" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-accent-1 text-bg font-semibold text-sm">
+          Email us to schedule a call
+        </a>
+        <a href="https://wa.me/919483836775" class="inline-flex items-center justify-center px-6 py-3 rounded-xl border border-glass-border text-text font-semibold text-sm bg-[rgba(15,23,42,0.8)]">
+          WhatsApp +91 94838 36775
+        </a>
+        <a href="pitch-deck-offerings.html" class="inline-flex items-center justify-center px-6 py-3 rounded-xl border border-glass-border text-text font-semibold text-sm bg-[rgba(15,23,42,0.8)]">
+          Explore services &amp; plans
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="nav-controls">
+  <button class="nav-btn" type="button" aria-label="Previous slide" onclick="changeSlide(-1)">&#8249;</button>
+  <div class="slide-dots" id="dots"></div>
+  <button class="nav-btn" type="button" aria-label="Next slide" onclick="changeSlide(1)">&#8250;</button>
+  <span class="slide-counter" id="counter" aria-live="polite">1 / 9</span>
+</div>
+
+<script>
+  let current = 1;
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  const dotsContainer = document.getElementById('dots');
+  const counter = document.getElementById('counter');
+
+  for (let i = 1; i <= total; i++) {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'dot' + (i === 1 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Go to slide ' + i);
+    if (i === 1) dot.setAttribute('aria-current', 'step');
+    dot.onclick = () => goToSlide(i);
+    dotsContainer.appendChild(dot);
+  }
+
+  function goToSlide(n) {
+    if (!Number.isInteger(n) || n < 1 || n > total) return;
+    const prev = document.querySelector('.slide.active');
+    const next = document.querySelector('.slide[data-slide="' + n + '"]');
+    if (prev) prev.classList.remove('active');
+    if (next) {
+      next.classList.add('active');
+      animateSlide(next);
+    }
+    current = n;
+    updateNav();
+  }
+
+  function changeSlide(dir) {
+    let next = current + dir;
+    if (next < 1) next = total;
+    if (next > total) next = 1;
+    goToSlide(next);
+  }
+
+  function updateNav() {
+    document.querySelectorAll('.dot').forEach((d, i) => {
+      const active = i + 1 === current;
+      d.classList.toggle('active', active);
+      if (active) d.setAttribute('aria-current', 'step');
+      else d.removeAttribute('aria-current');
+    });
+    counter.textContent = current + ' / ' + total;
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest('button, a, input, textarea, select, [contenteditable="true"]')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+      e.preventDefault();
+      changeSlide(1);
+    }
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      changeSlide(-1);
+    }
+  });
+
+  document.addEventListener('mousemove', (e) => {
+    const spotlight = document.querySelector('.mouse-spotlight');
+    if (spotlight) {
+      const rgb = getComputedStyle(document.documentElement).getPropertyValue('--glow-color-rgb').trim() || '79,140,255';
+      spotlight.style.background = 'radial-gradient(600px circle at ' + e.clientX + 'px ' + e.clientY + 'px, rgba(' + rgb + ', 0.08), transparent 45%)';
+    }
+  });
+
+  function animateSlide(slide) {
+    slide.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transition = 'none';
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      void el.offsetHeight;
+      const delay = i * 0.08;
+      el.style.transition = 'opacity 0.4s ease ' + delay + 's, transform 0.4s ease ' + delay + 's';
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    });
+  }
+
+  animateSlide(document.querySelector('.slide.active'));
+</script>
+
 </body>
 </html>
